@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0d1117">
+    <title>OpenGradient Tapper</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="intro-active">
+    <!-- Intro overlay with large coin -->
+    <div class="intro-overlay" id="intro-overlay">
+        <img src="assets/monetka.png" alt="OpenGradient" class="intro-coin" id="intro-coin">
+    </div>
+
+    <div class="game-container">
+        <!-- Animated background -->
+        <div class="bg-effects">
+            <div class="bg-orb bg-orb-1"></div>
+            <div class="bg-orb bg-orb-2"></div>
+            <div class="bg-orb bg-orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <div id="particles"></div>
+
+        <!-- Header with branding and score -->
+        <header class="header intro-from-top">
+            <div class="brand">
+                <img src="assets/logo.svg" alt="OpenGradient" class="brand-logo">
+                <span class="brand-name">OpenGradient</span>
+                <span class="brand-suffix">Tapper</span>
+            </div>
+            <div class="score-display">
+                <img src="assets/monetka.png" alt="Points" class="score-icon">
+                <div class="score-info">
+                    <span class="score-label">Points</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats bar -->
+        <div class="header intro-from-top" style="padding-top: 0; justify-content: flex-end;">
+            <div class="header-stats">
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="per-tap">+1</span>
+                    <span class="mini-stat-label">per tap</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="per-second">+0</span>
+                    <span class="mini-stat-label">per sec</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Main tap area -->
+            <main class="main">
+                <div class="tap-zone">
+                    <!-- Subtle energy rings -->
+                    <div class="energy-ring"></div>
+                    <div class="energy-ring energy-ring-2"></div>
+
+                    <!-- Main tap coin -->
+                    <button class="tap-button" id="tap-button">
+                        <img src="assets/monetka.png" alt="Tap" class="tap-coin">
+                    </button>
+
+                    <!-- Combo indicator -->
+                    <div class="combo-display" id="combo-display">
+                        <span class="combo-count" id="combo-count">0</span>
+                        <span class="combo-label">COMBO</span>
+                    </div>
+                </div>
+                <div id="floating-numbers"></div>
+            </main>
+
+            <!-- Hyper Upgrades Panel (AI) -->
+            <aside class="hyper-panel intro-from-right">
+                <div class="hyper-header">
+                    <span class="hyper-title">AI Agents</span>
+                    <span class="hyper-subtitle">Hyper farming</span>
+                </div>
+                <div class="hyper-list">
+                    <!-- Gemini -->
+                    <button class="hyper-btn" id="hyper-gemini" data-hyper="gemini">
+                        <div class="hyper-icon-wrap">
+                            <img src="assets/gemini.svg" alt="Gemini" class="hyper-icon">
+                        </div>
+                        <div class="hyper-info">
+                            <span class="hyper-name">Gemini</span>
+                            <span class="hyper-effect">+1B/sec</span>
+                        </div>
+                        <div class="hyper-meta">
+                            <span class="hyper-level">Lv.<span id="gemini-level">0</span></span>
+                            <span class="hyper-cost"><span id="gemini-cost">1T</span></span>
+                        </div>
+                    </button>
+
+                    <!-- GPT -->
+                    <button class="hyper-btn" id="hyper-gpt" data-hyper="gpt">
+                        <div class="hyper-icon-wrap">
+                            <img src="assets/gpt.svg" alt="GPT" class="hyper-icon">
+                        </div>
+                        <div class="hyper-info">
+                            <span class="hyper-name">GPT</span>
+                            <span class="hyper-effect">+100B/sec</span>
+                        </div>
+                        <div class="hyper-meta">
+                            <span class="hyper-level">Lv.<span id="gpt-level">0</span></span>
+                            <span class="hyper-cost"><span id="gpt-cost">100T</span></span>
+                        </div>
+                    </button>
+
+                    <!-- Claude -->
+                    <button class="hyper-btn" id="hyper-claude" data-hyper="claude">
+                        <div class="hyper-icon-wrap">
+                            <img src="assets/claude.svg" alt="Claude" class="hyper-icon">
+                        </div>
+                        <div class="hyper-info">
+                            <span class="hyper-name">Claude</span>
+                            <span class="hyper-effect">+10T/sec</span>
+                        </div>
+                        <div class="hyper-meta">
+                            <span class="hyper-level">Lv.<span id="claude-level">0</span></span>
+                            <span class="hyper-cost"><span id="claude-cost">10Q</span></span>
+                        </div>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Upgrades Shop -->
+        <footer class="shop-panel intro-from-bottom">
+            <div class="shop-header">
+                <span class="shop-title">Upgrades</span>
+            </div>
+            <div class="upgrades-list">
+                <!-- Tap Power -->
+                <button class="upgrade-btn" id="upgrade-power" data-upgrade="power">
+                    <div class="upgrade-icon-wrap">
+                        <img src="assets/1.svg" alt="Tap Power" class="upgrade-icon">
+                    </div>
+                    <div class="upgrade-details">
+                        <span class="upgrade-name">Tap Power</span>
+                        <span class="upgrade-effect">+1 per tap</span>
+                    </div>
+                    <div class="upgrade-meta">
+                        <span class="upgrade-level">Lv.<span id="power-level">0</span></span>
+                        <span class="upgrade-cost"><span id="power-cost">10</span> pts</span>
+                    </div>
+                </button>
+
+                <!-- Auto Clicker -->
+                <button class="upgrade-btn" id="upgrade-auto" data-upgrade="auto">
+                    <div class="upgrade-icon-wrap auto">
+                        <img src="assets/2.svg" alt="Auto Tap" class="upgrade-icon">
+                    </div>
+                    <div class="upgrade-details">
+                        <span class="upgrade-name">Auto Tap</span>
+                        <span class="upgrade-effect">+1 per second</span>
+                    </div>
+                    <div class="upgrade-meta">
+                        <span class="upgrade-level">Lv.<span id="auto-level">0</span></span>
+                        <span class="upgrade-cost"><span id="auto-cost">50</span> pts</span>
+                    </div>
+                </button>
+
+                <!-- Multiplier -->
+                <button class="upgrade-btn" id="upgrade-multi" data-upgrade="multi">
+                    <div class="upgrade-icon-wrap multi">
+                        <img src="assets/3.svg" alt="Multiplier" class="upgrade-icon">
+                    </div>
+                    <div class="upgrade-details">
+                        <span class="upgrade-name">Multiplier</span>
+                        <span class="upgrade-effect">x2 all points</span>
+                    </div>
+                    <div class="upgrade-meta">
+                        <span class="upgrade-level">Lv.<span id="multi-level">0</span></span>
+                        <span class="upgrade-cost"><span id="multi-cost">200</span> pts</span>
+                    </div>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Oktograf logo (bottom left) -->
+        <div class="oktograf-container">
+            <a href="https://x.com/Ma1lse_" target="_blank" rel="noopener" class="oktograf-link">
+                <img src="oktograf.png" alt="Oktograf" class="oktograf-logo oktograf-default" draggable="false">
+                <img src="oktograf2.png" alt="Oktograf" class="oktograf-logo oktograf-hover" draggable="false">
+            </a>
+        </div>
+
+        <!-- Menu button (bottom right) -->
+        <div class="menu-container" id="menu-container">
+            <button class="menu-btn" id="menu-btn">
+                <img src="assets/logo.svg" alt="Menu" class="menu-logo">
+            </button>
+            <div class="menu-dropdown" id="menu-dropdown">
+                <a href="https://www.opengradient.ai/" target="_blank" rel="noopener" class="menu-link">
+                    <span class="menu-link-icon">🌐</span>
+                    <span class="menu-link-text">Official Website</span>
+                </a>
+                <a href="https://x.com/OpenGradient" target="_blank" rel="noopener" class="menu-link">
+                    <span class="menu-link-icon">𝕏</span>
+                    <span class="menu-link-text">Twitter / X</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/intro.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
